@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Services\ProduitService;
 use Illuminate\Http\JsonResponse;
+use App\DTOs\Produit\CreateProduitDTO;
+use App\Http\Requests\Produit\StoreProduitRequest;
+use App\Http\Resources\ProduitResource;
 
 class ProduitController extends Controller
 {
@@ -22,5 +25,21 @@ class ProduitController extends Controller
     {
         $produit = $this->produitService->getById($id);
         return response()->json($produit, 200);
+    }
+
+    public function store(StoreProduitRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+
+        $dto = new CreateProduitDTO(
+            nom: $data['nom'],
+            prix: (float) $data['prix'],
+            quantite: (int) $data['quantite']
+        );
+
+        $produit = $this->produitService->create($dto);
+
+        return (new ProduitResource($produit))
+            ->response()->setStatusCode(201);
     }
 }
