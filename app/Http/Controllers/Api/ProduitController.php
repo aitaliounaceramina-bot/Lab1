@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Services\ProduitService;
+use Illuminate\Http\JsonResponse;
 
 class ProduitController extends Controller
 {
@@ -15,5 +16,11 @@ class ProduitController extends Controller
     {
         $produits = $this->produitService->getAll();
         return response()->json($produits, 200);
+    }
+
+    public function show(int $id): JsonResponse
+    {
+        $produit = $this->produitService->getById($id);
+        return response()->json($produit, 200);
     }
 }

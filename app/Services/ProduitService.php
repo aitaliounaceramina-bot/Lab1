@@ -10,4 +10,9 @@ class ProduitService
     {
         return Produit::all();
     }
+
+    public function getById(int $id): Produit
+    {
+        return Produit::findOrFail($id);
+    }
 }
