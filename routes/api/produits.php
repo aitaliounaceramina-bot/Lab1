@@ -17,5 +17,7 @@ Route::prefix('produits')->group(function () {
 
     Route::patch('/{id}', [ProduitController::class, 'update'])
         ->whereNumber('id');
+        Route::delete('/{id}', [ProduitController::class, 'destroy'])
+    ->whereNumber('id');
 
 });
