@@ -3,13 +3,17 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Produit;
+use App\Services\ProduitService;
 
 class ProduitController extends Controller
 {
+    public function __construct(
+        private ProduitService $produitService
+    ) {}
+
     public function index()
     {
-        $produits = Produit::all();
+        $produits = $this->produitService->getAll();
         return response()->json($produits, 200);
     }
 }
